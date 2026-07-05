@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Hotel Booking</h2>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="wishlist.html">Wishlist</a>
+    </div>
+
+</nav>
+
+<main id="detail"></main>
+
+<footer>
+
+    <h3>Hotel Booking</h3>
+
+    <p>Made by Kanishka Kaushik</p>
+
+    <p>© 2026 Hotel Booking. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+let params = new URLSearchParams(window.location.search);
+
+let id = params.get("id");
+
+let main = document.getElementById("detail");
+
+async function hotelDetail(){
+
+    let res = await fetch(`https://demohotelsapi.pythonanywhere.com/hotels/${id}`);
+
+    let data = await res.json();
+
+    let hotel = data.data;
+
+    let title = document.createElement("h1");
+    title.innerText = hotel.name;
+
+    let img = document.createElement("img");
+    img.src = hotel.thumbnail;
+
+    let location = document.createElement("h3");
+    location.innerText = "📍 Location : " + hotel.location;
+
+    let price = document.createElement("h3");
+    price.innerText = "💰 Price : ₹ " + Math.ceil(hotel.price);
+
+    let rating = document.createElement("h3");
+    rating.innerText = "⭐ Rating : " + hotel.rating;
+
+    let desc = document.createElement("p");
+    desc.innerText = hotel.description;
+
+    let wishBtn = document.createElement("button");
+    wishBtn.innerText = "Add To Wishlist";
+
+    wishBtn.onclick = function(){
+
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+        let alreadyAdded = wishlist.find(function(item){
+
+            return item.id == hotel.id;
+
+        });
+
+        if(alreadyAdded){
+
+            alert("Hotel is already in Wishlist");
+
+        }
+
+        else{
+
+            wishlist.push(hotel);
+
+            localStorage.setItem("wishlist",JSON.stringify(wishlist));
+
+            alert("Added To Wishlist Successfully");
+
+        }
+
+    }
+
+    let bookBtn = document.createElement("button");
+    bookBtn.innerText = "Book Now";
+    bookBtn.style.marginLeft = "15px";
+
+    bookBtn.onclick = function(){
+
+        let name = prompt("Enter Your Name");
+
+        if(name == "" || name == null){
+            alert("Booking Cancelled");
+            return;
+        }
+
+        let mobile = prompt("Enter Mobile Number");
+
+        if(mobile == "" || mobile == null){
+            alert("Booking Cancelled");
+            return;
+        }
+
+        let checkin = prompt("Enter Check-in Date (DD/MM/YYYY)");
+
+        if(checkin == "" || checkin == null){
+            alert("Booking Cancelled");
+            return;
+        }
+
+        let checkout = prompt("Enter Check-out Date (DD/MM/YYYY)");
+
+        if(checkout == "" || checkout == null){
+            alert("Booking Cancelled");
+            return;
+        }
+
+        let confirmBooking = confirm(
+
+            "Booking Details\n\n" +
+
+            "Name : " + name +
+
+            "\nMobile : " + mobile +
+
+            "\nCheck-in : " + checkin +
+
+            "\nCheck-out : " + checkout +
+
+            "\n\nConfirm Booking?"
+
+        );
+
+        if(confirmBooking){
+
+            alert("🎉 Booking Successful!\n\nThank You " + name);
+
+        }
+
+        else{
+
+            alert("Booking Cancelled");
+
+        }
+
+    }
+
+    main.append(
+
+        title,
+
+        img,
+
+        location,
+
+        price,
+
+        rating,
+
+        desc,
+
+        wishBtn,
+
+        bookBtn
+
+    );
+
+}
+
+hotelDetail();
+
+</script>
+
+</body>
+
+</html>

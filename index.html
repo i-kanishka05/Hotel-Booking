@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hotel Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+<h2>Hotel Booking</h2>
+
+<div>
+
+<a href="index.html">Home</a>
+
+<a href="wishlist.html">Wishlist</a>
+
+</div>
+
+</nav>
+
+<div class="top">
+
+<input type="text" id="search" placeholder="Search Hotel">
+
+<button onclick="searchHotel()">Search</button>
+
+<select onchange="sortHotel(this.value)">
+<option value="">Sort Price</option>
+<option value="low">Low to High</option>
+<option value="high">High to Low</option>
+</select>
+
+<select onchange="filterLocation(this.value)">
+<option value="">All Locations</option>
+<option value="Noida">Noida</option>
+<option value="Delhi">Delhi</option>
+<option value="Mumbai">Mumbai</option>
+<option value="Pune">Pune</option>
+<option value="Bangalore">Bangalore</option>
+</select>
+
+</div>
+
+<h2 id="count"></h2>
+
+<main></main>
+
+<footer>
+
+<h3>Hotel Booking</h3>
+
+<p>Made by Kanishka Kaushik</p>
+
+<p>© 2026 Hotel Booking. All Rights Reserved.</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

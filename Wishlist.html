@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Wishlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+    <h2>Hotel Booking</h2>
+
+    <div>
+
+        <a href="index.html">Home</a>
+
+        <a href="wishlist.html">Wishlist</a>
+
+    </div>
+
+</nav>
+
+<h1 align="center" style="margin:25px 0;">My Wishlist ❤️</h1>
+
+<main></main>
+
+<footer>
+
+    <h3>Hotel Booking</h3>
+
+    <p>Made by Kanishka Kaushik</p>
+
+    <p>© 2026 Hotel Booking. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+let main = document.querySelector("main");
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+displayData();
+
+function displayData(){
+
+    main.innerHTML="";
+
+    if(wishlist.length==0){
+
+        main.innerHTML="<h2 style='grid-column:1/-1;text-align:center;'>Your Wishlist is Empty ❤️</h2>";
+
+        return;
+
+    }
+
+    wishlist.map(function(el,index){
+
+        let div=document.createElement("div");
+
+        let img=document.createElement("img");
+        img.src=el.thumbnail;
+
+        let name=document.createElement("h2");
+        name.innerText=el.name;
+
+        let location=document.createElement("p");
+        location.innerText="📍 Location : "+el.location;
+
+        let price=document.createElement("h3");
+        price.innerText="₹ "+Math.ceil(el.price);
+
+        let rating=document.createElement("p");
+        rating.innerText="⭐ "+el.rating;
+
+        let btn=document.createElement("button");
+        btn.innerText="Remove";
+
+        btn.onclick=function(){
+
+            wishlist.splice(index,1);
+
+            localStorage.setItem("wishlist",JSON.stringify(wishlist));
+
+            displayData();
+
+        }
+
+        div.append(
+
+            img,
+
+            name,
+
+            location,
+
+            price,
+
+            rating,
+
+            btn
+
+        );
+
+        main.append(div);
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>
